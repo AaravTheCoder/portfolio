@@ -200,32 +200,42 @@ const CHAPTERS = [
 
 function ChapterHeadings({ scrollYProgress }) {
   const windows = [
-    [0.06, 0.16, 0.24, 0.32],
-    [0.32, 0.42, 0.52, 0.60],
-    [0.60, 0.68, 0.77, 0.84],
-    [0.84, 0.91, 0.96, 1.00],
+    [0.04, 0.10, 0.20, 0.27],
+    [0.27, 0.33, 0.47, 0.53],
+    [0.53, 0.59, 0.70, 0.76],
+    [0.76, 0.82, 0.93, 1.00],
   ];
 
   return (
-    <div className="absolute bottom-[9%] left-0 right-0 z-20 pointer-events-none px-8 sm:px-16">
+    <div className="absolute inset-0 z-20 pointer-events-none">
       {CHAPTERS.map((ch, i) => {
         const [s0, s1, e0, e1] = windows[i];
+        const isRight = ch.align === 'right';
         // eslint-disable-next-line react-hooks/rules-of-hooks
         const op = useTransform(scrollYProgress, [s0, s1, e0, e1], [0, 1, 1, 0]);
         // eslint-disable-next-line react-hooks/rules-of-hooks
-        const y = useTransform(scrollYProgress, [s0, s1, e0, e1], [28, 0, 0, -28]);
+        const x = useTransform(scrollYProgress, [s0, s1, e0, e1], [isRight ? 60 : -60, 0, 0, isRight ? -60 : 60]);
         return (
           <motion.div
             key={i}
-            style={{ opacity: op, y }}
-            className={`absolute inset-x-8 sm:inset-x-16 flex ${ch.align === 'right' ? 'justify-end' : 'justify-start'}`}
+            style={{ opacity: op, x }}
+            className={`absolute top-[38%] ${isRight ? 'right-0' : 'left-0'} flex ${isRight ? 'justify-end' : 'justify-start'}`}
           >
-            <p
-              className="text-base sm:text-lg font-semibold max-w-xs sm:max-w-sm leading-snug"
-              style={{ color: ch.color, textAlign: ch.align }}
+            <div
+              style={{
+                background: 'rgba(255,255,255,0.07)',
+                backdropFilter: 'blur(12px)',
+                borderLeft: isRight ? 'none' : `3px solid ${ch.color}`,
+                borderRight: isRight ? `3px solid ${ch.color}` : 'none',
+                borderRadius: isRight ? '16px 0 0 16px' : '0 16px 16px 0',
+                padding: '18px 28px',
+                maxWidth: '340px',
+              }}
             >
-              {ch.title}
-            </p>
+              <p className="text-white text-xl sm:text-2xl font-semibold leading-snug">
+                {ch.title}
+              </p>
+            </div>
           </motion.div>
         );
       })}
