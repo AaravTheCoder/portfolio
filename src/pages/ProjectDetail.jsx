@@ -113,11 +113,13 @@ export default function ProjectDetail() {
             {/* Main display */}
             <div className="glass-strong rounded-3xl overflow-hidden mb-4">
               {(activeMedia || allMedia[0]).type === 'image' ? (
-                <img
-                  src={(activeMedia || allMedia[0]).url}
-                  alt={project.title}
-                  className="w-full aspect-video object-cover"
-                />
+                <div className="w-full aspect-video flex items-center justify-center p-4" style={{ background: 'hsl(var(--muted))' }}>
+                  <img
+                    src={(activeMedia || allMedia[0]).url}
+                    alt={project.title}
+                    className="max-w-full max-h-full object-contain rounded-xl"
+                  />
+                </div>
               ) : (
                 <video
                   src={(activeMedia || allMedia[0]).url}
