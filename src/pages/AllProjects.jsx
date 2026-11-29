@@ -39,9 +39,6 @@ export default function AllProjects() {
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-center mb-3">
             All Projects
           </h1>
-          <p className="text-muted-foreground text-center mb-10">Browse my complete collection of projects & accomplishments
-
-          </p>
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>

@@ -117,9 +117,6 @@ export default function Home() {
                   <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-2 text-center">
                     Featured Work
                   </h2>
-                  <p className="text-muted-foreground text-center mb-12 text-sm">
-                    Highlights from my journey
-                  </p>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 min-w-0">
                     {featured.map((project, i) =>
                 <ProjectCard key={project.id} project={project} index={i} />
@@ -137,9 +134,6 @@ export default function Home() {
                 <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-2 text-center">All Projects & Achievements
 
               </h2>
-                <p className="text-muted-foreground text-center mb-10 text-sm">Browse everything I've built & all my achievements
-
-              </p>
                 <div className="mb-10">
                   <CategoryFilter active={activeCategory} onChange={setActiveCategory} />
                 </div>
