@@ -219,17 +219,18 @@ function ChapterHeadings({ scrollYProgress }) {
           <motion.div
             key={i}
             style={{ opacity: op, x }}
-            className={`absolute top-[38%] ${isRight ? 'right-0' : 'left-0'} flex ${isRight ? 'justify-end' : 'justify-start'}`}
+            className={`absolute top-[38%] ${isRight ? 'right-8 sm:right-14' : 'left-8 sm:left-14'}`}
           >
             <div
               style={{
-                background: 'rgba(255,255,255,0.07)',
-                backdropFilter: 'blur(12px)',
-                borderLeft: isRight ? 'none' : `3px solid ${ch.color}`,
-                borderRight: isRight ? `3px solid ${ch.color}` : 'none',
-                borderRadius: isRight ? '16px 0 0 16px' : '0 16px 16px 0',
-                padding: '18px 28px',
-                maxWidth: '340px',
+                background: 'rgba(255,255,255,0.08)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,255,255,0.15)',
+                borderRadius: '18px',
+                padding: '18px 24px',
+                maxWidth: '300px',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.25)',
               }}
             >
               <p className="text-white text-xl sm:text-2xl font-semibold leading-snug">
