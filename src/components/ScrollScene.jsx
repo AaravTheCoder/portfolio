@@ -221,22 +221,12 @@ function ChapterHeadings({ scrollYProgress }) {
             style={{ opacity: op, x }}
             className={`absolute top-[38%] ${isRight ? 'right-8 sm:right-14' : 'left-8 sm:left-14'}`}
           >
-            <div
-              style={{
-                background: 'rgba(255,255,255,0.08)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                borderRadius: '18px',
-                padding: '18px 24px',
-                maxWidth: '300px',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.25)',
-              }}
+            <p
+              className="text-xl sm:text-2xl font-semibold whitespace-nowrap"
+              style={{ color: ch.color }}
             >
-              <p className="text-white text-xl sm:text-2xl font-semibold leading-snug">
-                {ch.title}
-              </p>
-            </div>
+              {ch.title}
+            </p>
           </motion.div>
         );
       })}
