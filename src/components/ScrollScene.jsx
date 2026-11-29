@@ -211,10 +211,11 @@ function ChapterHeadings({ scrollYProgress }) {
       {CHAPTERS.map((ch, i) => {
         const [s0, s1, e0, e1] = windows[i];
         const isRight = ch.align === 'right';
+        const isLast = i === CHAPTERS.length - 1;
         // eslint-disable-next-line react-hooks/rules-of-hooks
         const op = useTransform(scrollYProgress, [s0, s1, e0, e1], [0, 1, 1, 0]);
         // eslint-disable-next-line react-hooks/rules-of-hooks
-        const x = useTransform(scrollYProgress, [s0, s1, e0, e1], [isRight ? 60 : -60, 0, 0, isRight ? -60 : 60]);
+        const x = useTransform(scrollYProgress, [s0, s1, e0, e1], [isRight ? 60 : -60, 0, 0, isLast ? 0 : (isRight ? -60 : 60)]);
         return (
           <motion.div
             key={i}
