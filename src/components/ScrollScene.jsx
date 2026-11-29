@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useMemo, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import * as THREE from 'three';
 
 // ── Particle formations ───────────────────────────────────────────
@@ -265,11 +265,13 @@ export default function ScrollScene() {
     offset: ['start start', 'end end'],
   });
 
-  useEffect(() => {
-    return scrollYProgress.on('change', (v) => { scrollRef.current = v; });
-  }, [scrollYProgress]);
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.8 });
 
-  const scOp = useTransform(scrollYProgress, [0, 0.04, 0.95, 1], [0, 1, 1, 0]);
+  useEffect(() => {
+    return smoothProgress.on('change', (v) => { scrollRef.current = v; });
+  }, [smoothProgress]);
+
+  const scOp = useTransform(smoothProgress, [0, 0.04, 0.95, 1], [0, 1, 1, 0]);
 
   return (
     <div ref={ref} style={{ height: typeof window !== 'undefined' && window.innerWidth < 768 ? '280vh' : '600vh', position: 'relative' }}>
@@ -306,8 +308,8 @@ export default function ScrollScene() {
         )}
 
         {/* HTML overlays */}
-        <ChapterHeadings scrollYProgress={scrollYProgress} />
-        <ProgressDots scrollYProgress={scrollYProgress} />
+        <ChapterHeadings scrollYProgress={smoothProgress} />
+        <ProgressDots scrollYProgress={smoothProgress} />
       </motion.div>
     </div>
   );
