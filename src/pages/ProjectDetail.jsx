@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Play, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Play, Image as ImageIcon, Loader2, Maximize2, X } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
@@ -16,6 +16,7 @@ export default function ProjectDetail() {
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeMedia, setActiveMedia] = useState(null);
+  const [lightboxUrl, setLightboxUrl] = useState(null);
 
   useEffect(() => {
     const load = async () => {
@@ -111,15 +112,22 @@ export default function ProjectDetail() {
         {allMedia.length > 0 && (
           <ScrollReveal className="mt-12">
             {/* Main display */}
-            <div className="glass-strong rounded-3xl overflow-hidden mb-4">
+            <div className="glass-strong rounded-3xl overflow-hidden mb-4 relative group">
               {(activeMedia || allMedia[0]).type === 'image' ? (
-                <div className="w-full aspect-video flex items-center justify-center p-4" style={{ background: 'hsl(var(--muted))' }}>
+                <>
                   <img
                     src={(activeMedia || allMedia[0]).url}
                     alt={project.title}
-                    className="max-w-full max-h-full object-contain rounded-xl"
+                    className="w-full aspect-video object-cover"
                   />
-                </div>
+                  <button
+                    onClick={() => setLightboxUrl((activeMedia || allMedia[0]).url)}
+                    className="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)' }}
+                  >
+                    <Maximize2 className="w-4 h-4 text-white" />
+                  </button>
+                </>
               ) : (
                 <video
                   src={(activeMedia || allMedia[0]).url}
@@ -128,6 +136,29 @@ export default function ProjectDetail() {
                 />
               )}
             </div>
+
+            {/* Lightbox */}
+            {lightboxUrl && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center p-6"
+                style={{ background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(8px)' }}
+                onClick={() => setLightboxUrl(null)}
+              >
+                <button
+                  className="absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center"
+                  style={{ background: 'rgba(255,255,255,0.15)' }}
+                  onClick={() => setLightboxUrl(null)}
+                >
+                  <X className="w-5 h-5 text-white" />
+                </button>
+                <img
+                  src={lightboxUrl}
+                  alt=""
+                  className="max-w-full max-h-full object-contain rounded-2xl"
+                  onClick={e => e.stopPropagation()}
+                />
+              </div>
+            )}
 
             {/* Thumbnails */}
             {allMedia.length > 1 && (
