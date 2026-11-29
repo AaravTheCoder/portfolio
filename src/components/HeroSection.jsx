@@ -384,7 +384,7 @@ export default function HeroSection() {
             className="inline-block bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent"
           >Aarav Kala's</motion.span>
           <br />
-          <span className="bg-gradient-to-r from-primary via-accent to-chart-5 bg-clip-text text-transparent">engineering opus
+          <span className="bg-gradient-to-r from-primary via-accent to-chart-5 bg-clip-text text-transparent" style={{ fontFamily: "'Bebas Neue', cursive", letterSpacing: '0.02em' }}>ENGINEERING OPUS
 
           </span>
         </motion.h1>
