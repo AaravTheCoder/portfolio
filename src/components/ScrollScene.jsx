@@ -192,9 +192,9 @@ function Scene({ scroll }) {
 
 // ── Chapter headings ──────────────────────────────────────────────
 const CHAPTERS = [
-  { color: 'hsl(250 70% 65%)', title: 'Starting to learn how to compile & create.',                        align: 'left'  },
+  { color: 'hsl(250 70% 65%)', title: 'Learning to compile, build, and create.',                          align: 'left'  },
   { color: 'hsl(200 80% 60%)', title: 'Combining those techniques learned to create new concepts.',        align: 'right' },
-  { color: 'hsl(160 65% 55%)', title: 'Laying the foundation on which the projects will be created.',      align: 'left'  },
+  { color: 'hsl(160 65% 55%)', title: 'Laying the foundation every project is built on.',                  align: 'left'  },
   { color: 'hsl(45 95% 60%)',  title: 'Distributing innovations throughout the world.',                    align: 'right' },
 ];
 
