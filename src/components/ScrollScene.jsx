@@ -271,7 +271,7 @@ export default function ScrollScene() {
     return smoothProgress.on('change', (v) => { scrollRef.current = v; });
   }, [smoothProgress]);
 
-  const scOp = useTransform(scrollYProgress, [0, 0.04, 0.95, 1], [0, 1, 1, 0]);
+  const scOp = useTransform(scrollYProgress, [0, 0.04, 0.88, 1], [0, 1, 1, 0]);
 
   return (
     <div ref={ref} style={{ height: typeof window !== 'undefined' && window.innerWidth < 768 ? '280vh' : '600vh', position: 'relative' }}>
