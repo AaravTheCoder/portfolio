@@ -61,7 +61,7 @@ export default function ProjectDetail() {
         >
           <Link to="/" className="glass inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" />
-            Back to Portfolio
+            Back to engineering opus
           </Link>
         </motion.div>
 
