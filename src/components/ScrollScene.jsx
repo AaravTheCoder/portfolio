@@ -192,10 +192,10 @@ function Scene({ scroll }) {
 
 // ── Chapter headings ──────────────────────────────────────────────
 const CHAPTERS = [
-  { color: 'hsl(250 70% 65%)', tag: 'Deep Learning',    title: 'Neural networks. Real predictions.' },
-  { color: 'hsl(200 80% 60%)', tag: 'Data Science',     title: 'Metrics that actually matter.'      },
-  { color: 'hsl(160 65% 55%)', tag: 'Computer Science', title: 'Algorithms built to last.'           },
-  { color: 'hsl(45 95% 60%)',  tag: 'Engineering',      title: 'Production-grade systems.'           },
+  { color: 'hsl(250 70% 65%)', title: 'Starting to learn how to compile & create.',                        align: 'left'  },
+  { color: 'hsl(200 80% 60%)', title: 'Combining those techniques learned to create new concepts.',        align: 'right' },
+  { color: 'hsl(160 65% 55%)', title: 'Laying the foundation on which the projects will be created.',      align: 'left'  },
+  { color: 'hsl(45 95% 60%)',  title: 'Distributing innovations throughout the world.',                    align: 'right' },
 ];
 
 function ChapterHeadings({ scrollYProgress }) {
@@ -207,7 +207,7 @@ function ChapterHeadings({ scrollYProgress }) {
   ];
 
   return (
-    <div className="absolute bottom-[9%] left-0 right-0 z-20 pointer-events-none">
+    <div className="absolute bottom-[9%] left-0 right-0 z-20 pointer-events-none px-8 sm:px-16">
       {CHAPTERS.map((ch, i) => {
         const [s0, s1, e0, e1] = windows[i];
         // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -218,14 +218,14 @@ function ChapterHeadings({ scrollYProgress }) {
           <motion.div
             key={i}
             style={{ opacity: op, y }}
-            className="absolute inset-x-0 flex flex-col items-center text-center px-6"
+            className={`absolute inset-x-8 sm:inset-x-16 flex ${ch.align === 'right' ? 'justify-end' : 'justify-start'}`}
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] mb-2" style={{ color: ch.color }}>
-              {ch.tag}
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            <p
+              className="text-base sm:text-lg font-semibold max-w-xs sm:max-w-sm leading-snug"
+              style={{ color: ch.color, textAlign: ch.align }}
+            >
               {ch.title}
-            </h2>
+            </p>
           </motion.div>
         );
       })}
